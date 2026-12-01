@@ -74,7 +74,7 @@
       {
         "@type": "Question",
         "name": "Do I need an EZLogs account?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app (Rails, Next.js or Supabase). Without it there is nothing to query." }
+        "acceptedAnswer": { "@type": "Answer", "text": "To read your own app, yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app (Rails, Next.js or Supabase). To try it first, no: open https://app.ezlogs.io/demo in your browser, then connect your AI assistant and authorize the read-only demo company, Brackwater Ferries." }
       },
       {
         "@type": "Question",
@@ -117,7 +117,7 @@
 
     <div class="doc__callout">
       <strong>Server URL:</strong> <code>https://app.ezlogs.io/mcp</code><br>
-      Sign in with your EZLogs account (OAuth). Requires EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a> (including <a href="/lovable/">Lovable</a>, Bolt and v0). Free during the beta.
+      Sign in with your EZLogs account (OAuth). Requires EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a> (including <a href="/lovable/">Lovable</a>, Bolt and v0). Free during the beta. No account yet? <a href="#demo">Try it on the demo</a>.
     </div>
 
     <h2>What your AI can see</h2>
@@ -152,6 +152,15 @@
       <p>Two were rejected as &ldquo;sailing full&rdquo; (BRK-QSKS and BRK-Y4CZ). Both went through on a retry.</p>
     </blockquote>
     <p>Other questions that work well: &ldquo;What did sarah@example.com do today?&rdquo;, &ldquo;Show me failed checkouts this week&rdquo;, &ldquo;Who were the most active users in the last 7 days?&rdquo;, &ldquo;Why did this order succeed and that one fail?&rdquo;.</p>
+
+    <h2 id="demo">Try it on the demo, no account needed</h2>
+    <p>You can connect your AI assistant to the Brackwater Ferries demo before you install anything:</p>
+    <ol>
+      <li>Open <a href="https://app.ezlogs.io/demo" target="_blank" rel="noopener">app.ezlogs.io/demo</a> in your default browser. It signs you in to the read-only demo, with no form.</li>
+      <li>Connect your AI assistant with the steps below. When it opens the EZLogs sign-in page, it uses the same browser, so you are already signed in to the demo.</li>
+      <li>Check that the page says <strong>Brackwater Ferries (demo)</strong>, then click <strong>Authorize</strong>.</li>
+    </ol>
+    <p>Then ask the questions above. The demo can only be read, and it shows one recorded run on the latest day it happened. If you already have an EZLogs account, sign out first: the demo never opens over your own account. To switch to your own app later, click <strong>Exit demo</strong>, sign in to your account, then disconnect EZLogs in your AI assistant and connect it again.</p>
 
     <h2>Connect your AI assistant</h2>
     <p>Every client uses the same URL, <code>https://app.ezlogs.io/mcp</code>, and signs in through your browser. No API key to copy.</p>
@@ -220,7 +229,7 @@ codex mcp login ezlogs</code></pre>
     <h3>Can my AI assistant change anything in my app through EZLogs?</h3>
     <p>No. All seven tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything.</p>
     <h3>Do I need an EZLogs account?</h3>
-    <p>Yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a>. Without it there is nothing to query.</p>
+    <p>To read your own app, yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a>. To try it first, no: <a href="#demo">connect your AI to the demo</a>.</p>
     <h3>Which AI clients work?</h3>
     <p>Any client that supports remote MCP servers over HTTP with OAuth and dynamic client registration. We have setup steps above for Claude (claude.ai and Claude Desktop), Claude Code, ChatGPT, Cursor, Codex, Lovable, Bolt and v0.</p>
     <h3>Who can see my data?</h3>
