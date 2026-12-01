@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EZLogs MCP Server &mdash; Ask your AI what happened in your app</title>
-  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Codex or Lovable to EZLogs over MCP and ask what happened in your Rails, Next.js or Supabase app. OAuth, seven read-only tools.">
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Codex or Lovable to EZLogs over MCP and ask what happened in your Rails, Next.js or Supabase app. OAuth, eight read-only tools.">
   <link rel="canonical" href="https://ezlogs.io/mcp/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ask Claude, ChatGPT or Cursor what happened in your app">
@@ -69,7 +69,7 @@
       {
         "@type": "Question",
         "name": "Can my AI assistant change anything in my app through EZLogs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. All seven tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. All eight tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything." }
       },
       {
         "@type": "Question",
@@ -151,7 +151,7 @@
       <p><strong>&ldquo;Were any rebookings rejected?&rdquo;</strong></p>
       <p>Two were rejected as &ldquo;sailing full&rdquo; (BRK-QSKS and BRK-Y4CZ). Both went through on a retry.</p>
     </blockquote>
-    <p>Other questions that work well: &ldquo;What did sarah@example.com do today?&rdquo;, &ldquo;Show me failed checkouts this week&rdquo;, &ldquo;Who were the most active users in the last 7 days?&rdquo;, &ldquo;Why did this order succeed and that one fail?&rdquo;.</p>
+    <p>Other questions that work well: &ldquo;What did sarah@example.com do today?&rdquo;, &ldquo;Show me failed checkouts this week&rdquo;, &ldquo;Who were the most active users in the last 7 days?&rdquo;, &ldquo;Why did this order succeed and that one fail?&rdquo;, &ldquo;What statuses did booking BRK-9LDK go through, and who changed each one?&rdquo;.</p>
 
     <h2 id="demo">Try it on the demo, no account needed</h2>
     <p>You can connect your AI assistant to the Brackwater Ferries demo before you install anything:</p>
@@ -210,9 +210,10 @@ codex mcp login ezlogs</code></pre>
         <tr><td><code>count_actions</code></td><td>Count the same actions per day, week or month, per actor, per kind of work, per entity type or by outcome. Answers &ldquo;how many&rdquo; and &ldquo;per day&rdquo; questions.</td></tr>
         <tr><td><code>get_action</code></td><td>Open one action with its full list of events (requests, jobs, database changes).</td></tr>
         <tr><td><code>actor_timeline</code></td><td>One person&rsquo;s or agent&rsquo;s recent actions, plus their current state with links to the actions behind each value.</td></tr>
-        <tr><td><code>entity_timeline</code></td><td>One record&rsquo;s recent actions (an order, a booking, a project), plus its current state.</td></tr>
+        <tr><td><code>entity_timeline</code></td><td>One record&rsquo;s recent actions (an order, a booking, a project), plus its current state and its fields: each value now, and every value it went through, with who set it, when and in which action.</td></tr>
         <tr><td><code>top_lists</code></td><td>The most active actors and entities over a window of up to 90 days.</td></tr>
         <tr><td><code>compare_actions</code></td><td>Compare 2 to 5 actions and show where they first differ. Useful when one worked and one failed.</td></tr>
+        <tr><td><code>list_alerts</code></td><td>Your own alerts, what each one asks and its latest answer.</td></tr>
       </tbody>
     </table>
 
@@ -227,7 +228,7 @@ codex mcp login ezlogs</code></pre>
 
     <h2>FAQ</h2>
     <h3>Can my AI assistant change anything in my app through EZLogs?</h3>
-    <p>No. All seven tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything.</p>
+    <p>No. All eight tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything.</p>
     <h3>Do I need an EZLogs account?</h3>
     <p>To read your own app, yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a>. To try it first, no: <a href="#demo">connect your AI to the demo</a>.</p>
     <h3>Which AI clients work?</h3>
