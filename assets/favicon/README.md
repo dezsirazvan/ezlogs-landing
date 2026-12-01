@@ -1,6 +1,12 @@
 # Favicon set
 
-The mark-only SVG (`../EZLogo-mark.svg`) is the source. Generate the binary favicon set with [realfavicongenerator.net](https://realfavicongenerator.net) and drop the output into this directory.
+The mark-only SVG (`../EZLogo-mark.svg`) is the source.
+
+**Two looks, on purpose (2026-12-01):** the browser tab shows the app's own transparent mark, the same file as
+`ez_logs_server/public/favicon.ico` (`favicon.ico`, `icon-16.png`, `icon-32.png`, made from the app's
+`icon-512.png`); `icon-48.png`, `icon-192.png`, `icon-512.png` and `apple-touch-icon.png` keep the mark at about
+70% on the dark background, which search engines' round crop and iOS need. The landing links 16 and 32 first so a
+browser picks them for the tab. Generate the binary favicon set with [realfavicongenerator.net](https://realfavicongenerator.net) and drop the output into this directory.
 
 ## What you should end up with
 
