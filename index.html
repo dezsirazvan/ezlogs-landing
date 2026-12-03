@@ -1592,7 +1592,7 @@
       <p class="ez-ai__title"><span class="ez-ai__pick">Option 1</span> Fastest: let your coding AI install it.</p>
       <ol class="ez-ai__steps">
         <li>Sign up. It&rsquo;s free during beta.</li>
-        <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create an API key.</li>
+        <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create your app&rsquo;s server key. It can only send to EZLogs, never read; keep it in your environment, never in code.</li>
         <li>Copy the install prompt on that page (your key is already in it) and paste it into your AI. It installs EZLogs and checks it works.</li>
       </ol>
       <a class="ez-ai__cta" href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">Start free</a>
@@ -1611,7 +1611,7 @@
     </div>
     <div class="ez-codeblock">
       <div class="ez-codeblock__head"><span>3 &middot; environment (.env, Kamal, Heroku&hellip;)</span><span>1 line</span></div>
-<pre><span class="v">EZLOGS_API_KEY</span>=ezl_your_api_key_here</pre>
+<pre><span class="v">EZLOGS_API_KEY</span>=ezlsrv_your_server_key</pre>
     </div>
     <p class="ez-tabs__caption">
       Captures requests, <strong>Sidekiq / ActiveJob</strong> jobs, ActiveRecord changes and bulk SQL on its own. No per-controller code.
@@ -1627,7 +1627,7 @@
       <p class="ez-ai__title"><span class="ez-ai__pick">Option 1</span> Fastest: let your coding AI install it.</p>
       <ol class="ez-ai__steps">
         <li>Sign up. It&rsquo;s free during beta.</li>
-        <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create an API key.</li>
+        <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create your app&rsquo;s server key. It can only send to EZLogs, never read; keep it in your environment, never in code.</li>
         <li>Copy the install prompt on that page (your key is already in it) and paste it into your AI. It installs EZLogs and checks it works.</li>
       </ol>
       <a class="ez-ai__cta" href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">Start free</a>
@@ -1657,7 +1657,7 @@
     </div>
     <div class="ez-codeblock">
       <div class="ez-codeblock__head"><span>4 &middot; .env.local, then restart</span><span>1 line</span></div>
-<pre><span class="v">EZLOGS_PROJECT_TOKEN</span>=ezl_your_api_key_here</pre>
+<pre><span class="v">EZLOGS_PROJECT_TOKEN</span>=ezlsrv_your_server_key</pre>
     </div>
     <div class="ez-codeblock">
       <div class="ez-codeblock__head"><span>5 &middot; database changes (Postgres, Supabase included)</span><span>run once</span></div>

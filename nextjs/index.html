@@ -82,7 +82,7 @@
 
     <h2>Install: paste the prompt into your coding AI, or do it by hand</h2>
     <h3>1. Fastest: let your coding AI do it</h3>
-    <p>Paste this into Cursor, Claude Code, v0, Replit or any coding AI. It does every step below, including database changes and jobs, then checks that capture works. It asks you for your API key (<strong>Install &amp; keys</strong>, the menu behind your initials, top right, after you <a href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">sign up</a>).</p>
+    <p>Paste this into Cursor, Claude Code, v0, Replit or any coding AI. It does every step below, including database changes and jobs, then checks that capture works. Then it asks you to paste your app&rsquo;s server key into your environment yourself, never into the chat: <strong>Install &amp; keys</strong> (the menu behind your initials, top right, after you <a href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">sign up</a>), Create server key, Copy. It can only send to EZLogs, never read.</p>
     <pre><code style="white-space: pre-wrap; width: auto; overflow-wrap: anywhere;">Install EZLogs in this app by following https://app.ezlogs.io/install/nextjs.md</code></pre>
 
     <h3>2. By hand</h3>
@@ -108,7 +108,7 @@ const nextConfig = { /* your options */ };
 export default withEzlogsConfig(nextConfig);</code></pre>
       </li>
       <li><strong>Add your key</strong> to <code>.env.local</code> and restart the dev server. The terminal shows <code>[ezlogs] capturing &rarr; app.ezlogs.io</code>.
-        <pre><code>EZLOGS_PROJECT_TOKEN=ezl_your_api_key_here</code></pre>
+        <pre><code>EZLOGS_PROJECT_TOKEN=ezlsrv_your_server_key</code></pre>
       </li>
       <li><strong>Capture database changes</strong> (Postgres, Supabase included): which record, each column before and after, and who changed it. Set <code>DATABASE_URL</code>, then run once:
         <pre><code>npm i pg

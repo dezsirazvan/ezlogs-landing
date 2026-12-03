@@ -83,7 +83,7 @@
 
     <h2>Install: paste the prompt into your coding AI, or do it by hand</h2>
     <h3>1. Fastest: let your coding AI do it</h3>
-    <p>Paste this into Cursor, Claude Code or any coding AI. It does the steps below and checks that capture works. It asks you for your API key (<strong>Install &amp; keys</strong>, the menu behind your initials, top right, after you <a href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">sign up</a>).</p>
+    <p>Paste this into Cursor, Claude Code or any coding AI. It does the steps below and checks that capture works. Then it asks you to paste your app&rsquo;s server key into your environment yourself, never into the chat: <strong>Install &amp; keys</strong> (the menu behind your initials, top right, after you <a href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">sign up</a>), Create server key, Copy. It can only send to EZLogs, never read.</p>
     <pre><code style="white-space: pre-wrap; width: auto; overflow-wrap: anywhere;">Install EZLogs in this app by following https://app.ezlogs.io/install/rails.md</code></pre>
 
     <h3>2. By hand</h3>
@@ -94,7 +94,7 @@ EzLogsAgent.configure do |config|
   config.project_token = ENV["EZLOGS_API_KEY"]
 end</code></pre>
     <pre><code># your environment (.env, Kamal, Heroku...)
-EZLOGS_API_KEY=ezl_your_api_key_here</code></pre>
+EZLOGS_API_KEY=ezlsrv_your_server_key</code></pre>
     <p>The generator writes the initializer for you. Set <code>EZLOGS_API_KEY</code>, then restart your app. No per-controller code, no model concerns, no per-job wrapper. The gem hooks into Rails&rsquo; existing instrumentation.</p>
 
     <h2>How is this different from PaperTrail or Audited?</h2>
