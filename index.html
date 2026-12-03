@@ -96,6 +96,8 @@
       "https://github.com/dezsirazvan/ez_logs_supabase",
       "https://github.com/dezsirazvan/ez_logs_browser",
       "https://www.npmjs.com/package/@ezlogs/browser",
+      "https://github.com/dezsirazvan/ez_logs_server_js",
+      "https://www.npmjs.com/package/@ezlogs/server",
       "https://www.producthunt.com/products/ezlogs"
     ],
     "contactPoint": {
@@ -153,7 +155,7 @@
         "name": "Which frameworks work today?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ruby on Rails: requests, Sidekiq and ActiveJob jobs, ActiveRecord changes and bulk SQL (update_all, delete_all…), all on their own. Next.js: routes, Server Actions and page views when the app has a middleware.ts (or proxy.ts); database changes through Postgres triggers (one command) plus a one-line wrapper for Prisma or postgres.js; background jobs with BullMQ and Upstash Workflow / QStash on their own; Inngest v4 too; Inngest v3, Trigger.dev and Supabase Queues with a short addition. Supabase apps, including Lovable, Bolt and v0: row changes, sign-ups, sign-ins and files from one SQL install, plus the calls that fail in people's browsers with the optional browser package."
+          "text": "Ruby on Rails: requests, Sidekiq and ActiveJob jobs, ActiveRecord changes and bulk SQL (update_all, delete_all…), all on their own. Next.js: routes, Server Actions and page views when the app has a middleware.ts (or proxy.ts); database changes through Postgres triggers (one command) plus a one-line wrapper for Prisma or postgres.js; background jobs with BullMQ and Upstash Workflow / QStash on their own; Inngest v4 too; Inngest v3, Trigger.dev and Supabase Queues with a short addition. Supabase apps, including Lovable, Bolt and v0: row changes, sign-ups, sign-ins and files from one SQL install, plus the calls that fail in people's browsers with the optional browser package, and with the optional server package the calls your server code makes to other services (payments, email, AI) and its webhooks and scheduled jobs."
         }
       },
       {
@@ -1593,7 +1595,7 @@
       <ol class="ez-ai__steps">
         <li>Sign up. It&rsquo;s free during beta.</li>
         <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create your app&rsquo;s server key. It can only send to EZLogs, never read; keep it in your environment, never in code.</li>
-        <li>Copy the install prompt on that page (your key is already in it) and paste it into your AI. It installs EZLogs and checks it works.</li>
+        <li>Copy the install prompt on that page and paste it into your AI. It installs EZLogs, then asks you to paste your server key into <code>.env</code> (and your host&rsquo;s settings) yourself: the key never goes into the chat. Then it checks that it works.</li>
       </ol>
       <a class="ez-ai__cta" href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">Start free</a>
     </div>
@@ -1628,7 +1630,7 @@
       <ol class="ez-ai__steps">
         <li>Sign up. It&rsquo;s free during beta.</li>
         <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), create your app&rsquo;s server key. It can only send to EZLogs, never read; keep it in your environment, never in code.</li>
-        <li>Copy the install prompt on that page (your key is already in it) and paste it into your AI. It installs EZLogs and checks it works.</li>
+        <li>Copy the install prompt on that page and paste it into your AI. It installs EZLogs, then asks you to paste your server key into <code>.env.local</code> (and your host&rsquo;s settings, like Vercel) yourself: the key never goes into the chat. Then it checks that it works.</li>
       </ol>
       <a class="ez-ai__cta" href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">Start free</a>
     </div>
@@ -1680,7 +1682,7 @@
         <li>Sign up. It&rsquo;s free during beta.</li>
         <li>In <strong>Install &amp; keys</strong> (the menu behind your initials, top right), choose <strong>Lovable &middot; Bolt &middot; v0</strong> under <strong>Install EZLogs</strong> and click <strong>Create install code</strong>.</li>
         <li>Paste the install code into your project&rsquo;s <strong>SQL editor</strong> and press Run (in Lovable: <strong>More &rarr; Database &rarr; Manage &rarr; SQL editor</strong>).</li>
-        <li>Paste the prompt from the same page into your AI builder&rsquo;s chat, then publish.</li>
+        <li>Paste the prompt from the same page into your AI builder&rsquo;s chat, then publish. If your app has server code, your builder asks for one secret, <code>EZLOGS_SERVER_KEY</code>: press <strong>Copy server key</strong> on the same page and paste it where your builder asks (Lovable opens an <strong>Add secret</strong> box), never into the chat.</li>
       </ol>
       <a class="ez-ai__cta" href="https://app.ezlogs.io/users/sign_up" target="_blank" rel="noopener">Start free</a>
     </div>
@@ -1847,7 +1849,7 @@
 
   <details>
     <summary>Which frameworks work today? <span class="ez-faq__plus" aria-hidden="true"></span></summary>
-    <p class="ez-faq__answer"><strong>Ruby on Rails:</strong> requests, Sidekiq and ActiveJob jobs, ActiveRecord changes and bulk SQL (<code>update_all</code>, <code>delete_all</code>&hellip;), all on their own. <strong>Next.js:</strong> routes, Server Actions and page views when the app has a <code>middleware.ts</code> (or <code>proxy.ts</code>); database changes through Postgres triggers (one command) plus a one-line wrapper for Prisma or postgres.js; background jobs with BullMQ and Upstash Workflow / QStash on their own; Inngest v4 too; Inngest v3, Trigger.dev and Supabase Queues with a short addition. <strong>Supabase apps</strong>, including Lovable, Bolt and v0: row changes, sign-ups, sign-ins and files from one SQL install, plus the calls that fail in people&rsquo;s browsers with the optional browser package.</p>
+    <p class="ez-faq__answer"><strong>Ruby on Rails:</strong> requests, Sidekiq and ActiveJob jobs, ActiveRecord changes and bulk SQL (<code>update_all</code>, <code>delete_all</code>&hellip;), all on their own. <strong>Next.js:</strong> routes, Server Actions and page views when the app has a <code>middleware.ts</code> (or <code>proxy.ts</code>); database changes through Postgres triggers (one command) plus a one-line wrapper for Prisma or postgres.js; background jobs with BullMQ and Upstash Workflow / QStash on their own; Inngest v4 too; Inngest v3, Trigger.dev and Supabase Queues with a short addition. <strong>Supabase apps</strong>, including Lovable, Bolt and v0: row changes, sign-ups, sign-ins and files from one SQL install, plus the calls that fail in people&rsquo;s browsers with the optional browser package, and with the optional server package the calls your server code makes to other services (payments, email, AI) and its webhooks and scheduled jobs.</p>
   </details>
 
   <details>
