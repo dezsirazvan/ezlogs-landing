@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EZLogs MCP Server &mdash; Ask your AI what happened in your app</title>
-  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Codex or Lovable to EZLogs over MCP and ask what happened in your Rails, Next.js or Supabase app. OAuth, twelve read-only tools.">
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor, Codex or Lovable to EZLogs over MCP and ask what happened in your Rails, Next.js or Supabase app. OAuth, thirteen read-only tools.">
   <link rel="canonical" href="https://ezlogs.io/mcp/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ask Claude, ChatGPT or Cursor what happened in your app">
@@ -69,7 +69,7 @@
       {
         "@type": "Question",
         "name": "Can my AI assistant change anything in my app through EZLogs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. All twelve tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything." }
+        "acceptedAnswer": { "@type": "Answer", "text": "No. All thirteen tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything." }
       },
       {
         "@type": "Question",
@@ -201,6 +201,57 @@ codex mcp login ezlogs</code></pre>
     <h3>v0</h3>
     <p>Click the <strong>+</strong> in the prompt box, then <strong>MCPs</strong>, and add a custom server with the URL and <strong>OAuth</strong>.</p>
 
+    <h2 id="scheduled">Run it on a schedule, with no one at the keyboard</h2>
+    <p>Claude Code can ask EZLogs on its own, every morning or after every deploy, and leave the answer where your team reads it. The AI only reads EZLogs; the workflow, not the AI, opens the issue.</p>
+    <ol>
+      <li>In EZLogs, an admin opens <strong>Settings &rarr; Install &amp; keys</strong> and creates an <strong>API key (reads)</strong>. It can read your whole activity log, so keep it in a secret store, never in the repository; revoke it there at any time.</li>
+      <li>Add a file <code>.github/ezlogs-mcp.json</code> to your repository. It holds no secret: the key comes from the environment.
+<pre><code>{
+  "mcpServers": {
+    "ezlogs": {
+      "type": "http",
+      "url": "https://app.ezlogs.io/mcp",
+      "headers": { "Authorization": "Bearer ${EZLOGS_MCP_TOKEN}" }
+    }
+  }
+}</code></pre></li>
+      <li>Try it on your machine first:
+<pre><code>export EZLOGS_MCP_TOKEN=...   # the key from step 1
+claude -p "Using only the ezlogs tools: what failed in the last 24 hours, for whom, and in which code? Quote the numbers the tools give." \
+  --mcp-config .github/ezlogs-mcp.json --strict-mcp-config \
+  --allowedTools "mcp__ezlogs__*" --max-turns 10</code></pre>
+      <code>--allowedTools "mcp__ezlogs__*"</code> lets it use the EZLogs tools and nothing else; <code>--strict-mcp-config</code> ignores any other MCP server configured on the machine.</li>
+      <li>Then schedule it. Store the key as the repository secret <code>EZLOGS_MCP_TOKEN</code> and your Anthropic API key as <code>ANTHROPIC_API_KEY</code>, and add <code>.github/workflows/ezlogs-check.yml</code>:
+<pre><code>name: EZLogs morning check
+on:
+  schedule:
+    - cron: "17 7 * * 1-5"   # 07:17 UTC on weekdays
+  workflow_dispatch:          # run it by hand from the Actions tab
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Ask EZLogs what failed
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          EZLOGS_MCP_TOKEN: ${{ secrets.EZLOGS_MCP_TOKEN }}
+        run: |
+          claude -p "Using only the ezlogs tools: what failed in the last 24 hours, for whom, and in which code? Quote the numbers the tools give." \
+            --mcp-config .github/ezlogs-mcp.json --strict-mcp-config \
+            --allowedTools "mcp__ezlogs__*" --max-turns 10 &gt; ezlogs-check.md
+      - name: Open an issue with the answer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue create --title "EZLogs check $(date -u +%F)" --body-file ezlogs-check.md</code></pre></li>
+    </ol>
+    <p>Other questions work the same way: &ldquo;What changed since yesterday&rsquo;s deploy at 14:30?&rdquo; (the <code>changes</code> tool), &ldquo;Who got stuck this week?&rdquo; (<code>stuck</code>), or before a refactor, &ldquo;How is <code>OrdersController#update</code> used, and what no longer runs?&rdquo; (<code>usage_by_code</code>). Each run is billed to your Anthropic account; <code>--max-turns</code> and <code>timeout-minutes</code> keep it small.</p>
+
     <h2>Tools (all read-only)</h2>
     <p>Every tool is marked <code>readOnlyHint: true</code>. None of them can create, change or delete anything, in EZLogs or in your app.</p>
     <table>
@@ -212,6 +263,7 @@ codex mcp login ezlogs</code></pre>
         <tr><td><code>changes</code></td><td>What changed at a moment (a deploy, a fix): per kind of action, how many and how many failed before and after, new failure reasons, jobs, tables and outside services that appeared or stopped, and form fields the app started leaving unsaved.</td></tr>
         <tr><td><code>stuck</code></td><td>Who did not get through, per person: what they tried that did not go through, by kind, with the reasons and examples, and form fields the app did not save.</td></tr>
         <tr><td><code>flow</code></td><td>How one kind of action works in your app, from what it did: its steps in order (the request, jobs, tables written, outside services) with how often each runs, request and job durations, how many failed and why.</td></tr>
+        <tr><td><code>usage_by_code</code></td><td>How your code is really used: for each controller action, background job and table, how many actions ran it, how many failed (anywhere, and in that code itself), how many people, its median time, when it last ran, and what has not run for weeks. Ask before changing code.</td></tr>
         <tr><td><code>get_action</code></td><td>Open one action with its full list of events (requests, jobs, database changes).</td></tr>
         <tr><td><code>actor_timeline</code></td><td>One person&rsquo;s or agent&rsquo;s recent actions, plus their current state with links to the actions behind each value.</td></tr>
         <tr><td><code>entity_timeline</code></td><td>One record&rsquo;s recent actions (an order, a booking, a project), plus its current state and its fields: each value now, and every value it went through, with who set it, when and in which action.</td></tr>
@@ -232,7 +284,7 @@ codex mcp login ezlogs</code></pre>
 
     <h2>FAQ</h2>
     <h3>Can my AI assistant change anything in my app through EZLogs?</h3>
-    <p>No. All twelve tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything.</p>
+    <p>No. All thirteen tools only read your activity log. EZLogs has no write access to your app, and the MCP server has no tools that create, update or delete anything.</p>
     <h3>Do I need an EZLogs account?</h3>
     <p>To read your own app, yes. The MCP server reads the activity log EZLogs collects from your app, so you need an EZLogs account (free during the beta) with EZLogs installed in your app: <a href="/rails/">Rails</a>, <a href="/nextjs/">Next.js</a> or <a href="/supabase/">Supabase</a>. To try it first, no: <a href="#demo">connect your AI to the demo</a>.</p>
     <h3>Which AI clients work?</h3>
