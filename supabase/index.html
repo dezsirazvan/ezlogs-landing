@@ -78,7 +78,7 @@
       <li><strong>Page views</strong>, with the browser package and only if you turn them on per app: for signed-in people, named by your app&rsquo;s own routes.</li>
       <li><strong>Who did it</strong>, from the JWT claims Supabase already verified for the request: the signed-in person, an anonymous visitor, your server&rsquo;s service key, or an AI connected through Supabase&rsquo;s OAuth.</li>
       <li><strong>Optional, in your server code</strong> (Edge Functions, TanStack Start server functions), through the open-source <code>@ezlogs/server</code> package and your app&rsquo;s server key: the calls it makes to other services (domain, method, path without ids, status, time) and a webhook or scheduled function as its own action, with its error masked. Never a body, a header or a query string.</li>
-      <li><strong>Optional, in the browser:</strong> calls that failed for people (with the reason) and sign-outs, through the open-source <code>@ezlogs/browser</code> package. It never sends a login token, a password or a message; for a failed sign-in or sign-up it sends the email typed, so you see which account was tried.</li>
+      <li><strong>Optional, in the browser:</strong> calls that failed for people (with the reason), saves the database silently skipped (row-level security let them change no row) and sign-outs, through the open-source <code>@ezlogs/browser</code> package. It never sends a login token, a password or a message; for a failed sign-in or sign-up it sends the email typed, so you see which account was tried.</li>
     </ul>
 
     <h2>Install</h2>
