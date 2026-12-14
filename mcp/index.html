@@ -173,8 +173,10 @@
     <p>On Team and Enterprise plans an owner may need to allow the connector for the organisation first. If it does not show up, add it by hand: <strong>Add custom connector</strong>, name <code>EZLogs</code>, URL <code>https://app.ezlogs.io/mcp</code>.</p>
 
     <h3>Claude Code</h3>
-    <pre><code>claude mcp add --transport http ezlogs https://app.ezlogs.io/mcp</code></pre>
-    <p>Then run <code>/mcp</code> inside Claude Code and choose <strong>ezlogs</strong> to sign in.</p>
+    <p>The EZLogs plugin adds the server and a skill that tells Claude when to read what really happened: before it changes code, on a person's report, after a deploy.</p>
+    <pre><code>claude plugin marketplace add dezsirazvan/ezlogs-claude
+claude plugin install ezlogs@ezlogs</code></pre>
+    <p>Then run <code>/mcp</code> inside Claude Code and choose <strong>ezlogs</strong> to sign in. The server alone, without the skill: <code>claude mcp add --transport http ezlogs https://app.ezlogs.io/mcp</code>. The plugin's source: <a href="https://github.com/dezsirazvan/ezlogs-claude">github.com/dezsirazvan/ezlogs-claude</a>, with a Cursor rule and an <code>AGENTS.md</code> snippet for other agents.</p>
 
     <h3>ChatGPT</h3>
     <p>Custom MCP connectors need a paid ChatGPT plan, and on Business or Enterprise an admin may need to allow them. Turn on <strong>Developer mode</strong> in Settings (under Apps &rarr; Advanced), then create a connector with the URL <code>https://app.ezlogs.io/mcp</code> and OAuth authentication. ChatGPT moves these menus from time to time; the connector itself stays the same.</p>
