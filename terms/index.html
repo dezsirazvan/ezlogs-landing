@@ -22,9 +22,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/css/subpage.css">
 </head>
 <body>
@@ -112,7 +110,7 @@
     <p>These terms apply for as long as you have an account. Either party may terminate at any time. On termination:</p>
     <ul>
       <li>You lose access to the service.</li>
-      <li>When you delete your account or company through Settings, the records are permanently deleted from the live database within minutes; there is no recovery window. Backups age out per Section 9 of our <a href="/dpa/">DPA</a>.</li>
+      <li>When you delete your account or company through Settings, the records are permanently deleted from the live database within minutes; there is no recovery window. Backups age out per Section 9 of our <a href="/dpa/">DPA</a>. Our own record of what you did on app.ezlogs.io is separate; we erase you from it on request (<a href="/privacy/">Privacy Policy</a>, Section 2.3).</li>
       <li>If termination is at our initiative (e.g. for breach of Section 6), we will give you a reasonable opportunity to export your data first unless the breach makes that impossible.</li>
       <li>Sections that by their nature should survive (ownership, liability, indemnification, governing law) survive termination.</li>
     </ul>
@@ -169,17 +167,19 @@
       <a href="/security/">Security</a>
       <a href="/subprocessors/">Subprocessors</a>
       <a href="/dpa/">DPA</a>
+      <a href="/legal/">Legal notice</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
     </div>
     <p class="footer__copy">&copy; 2026 EZLogs. Activity logs everyone can read.</p>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS">
+  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS" role="region" aria-label="Cookie choice">
     <div class="cookie-banner__text">
-      We use one strictly-necessary cookie to keep you signed in. With your consent we also load <strong>Google Analytics</strong> to measure aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
+      This site sets no cookies unless you accept <strong>Google Analytics</strong>, which measures aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
     </div>
     <div class="cookie-banner__actions">
       <button type="button" data-action="decline">Decline</button>
-      <button type="button" class="is-primary" data-action="accept">Accept</button>
+      <button type="button" data-action="accept">Accept</button>
     </div>
   </div>
   <script src="/assets/js/cookie-banner.js" defer></script>

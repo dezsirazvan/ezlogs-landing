@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How previews read an app &mdash; EZLogs</title>
+  <meta name="description" content="How EZLogs previews read an app: only its public pages, robots.txt honoured, nothing written, made-up people, and how to opt out.">
+  <link rel="canonical" href="https://ezlogs.io/previews/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="EZLogs">
+  <meta property="og:title" content="How previews read an app — EZLogs">
+  <meta property="og:description" content="How EZLogs previews read an app: only its public pages, robots.txt honoured, nothing written, made-up people, and how to opt out.">
+  <meta property="og:url" content="https://ezlogs.io/previews/">
+  <meta property="og:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How previews read an app — EZLogs">
+  <meta name="twitter:description" content="How EZLogs previews read an app: only its public pages, robots.txt honoured, nothing written, made-up people, and how to opt out.">
+  <meta name="twitter:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicon/site.webmanifest">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
+  <link rel="stylesheet" href="/assets/css/subpage.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a class="nav__brand" href="/">
+      <img src="/assets/EZLogo-mark.svg" alt="" width="28" height="28">
+      EZLogs
+    </a>
+    <div class="nav__links">
+      <a href="/#install">Install</a>
+      <a href="/#faq">FAQ</a>
+      <a href="https://github.com/dezsirazvan/ez_logs_agent" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://app.ezlogs.io/users/sign_in" target="_blank" rel="noopener">Sign in</a>
+      <a href="https://app.ezlogs.io/users/sign_up" class="nav__cta" target="_blank" rel="noopener">Start free</a>
+    </div>
+  </nav>
+
+  <main class="doc">
+    <p class="doc__eyebrow">Trust</p>
+    <h1>How previews read an app</h1>
+    <p class="doc__meta">Last reviewed: 15 December 2026</p>
+
+    <p class="doc__lead">When someone asks EZLogs for a preview of an app, our reader visits that app&rsquo;s public pages once, to learn what the app does. It then writes a sample morning of the app with made-up people. It reads only what any visitor can already see.</p>
+
+    <h2>How to recognise it</h2>
+    <p>Our reader identifies itself on every request as <code>EZLogsPreview/1.0 (+https://ezlogs.io/previews)</code>, over HTTPS only.</p>
+
+    <h2>What it reads</h2>
+    <ul>
+      <li>The app&rsquo;s home page, and the scripts that page loads from the same site, as any visitor&rsquo;s browser would.</li>
+      <li>Up to five docs, help or API pages that the home page links to on the same site, and a public API reference if the site publishes one at a usual address (such as <code>/openapi.json</code>).</li>
+      <li>If the site links to its own public GitHub repository, that repository&rsquo;s public files.</li>
+      <li>When the home page says little, Claude (Anthropic) searches the web and reads public pages about the app with its own tools. We use a sentence from such a page only after our reader has read that page itself.</li>
+    </ul>
+    <p>Our reader reads a small, capped number of files for each preview, once.</p>
+
+    <h2>What it never does</h2>
+    <ul>
+      <li>It never signs in or signs up, and never fills in a form.</li>
+      <li>It never calls the app&rsquo;s API or database (it only reads a public API reference, if there is one), and never reads anything behind a login.</li>
+      <li>It never writes anything to the app, and installs nothing.</li>
+    </ul>
+
+    <h2>What the preview contains</h2>
+    <p>A sample morning of the app, written in plain English: people signing up, saving things, one thing failing. The people and values are invented. No real user of the app is in it, and nothing from its database.</p>
+    <p>The preview is not listed or indexed by search engines. It opens only from its link, which is given to whoever asks for a preview of that app.</p>
+    <p>To write the sample, the app&rsquo;s address, its public text and the names of its tables are sent to Anthropic (Claude). Nothing that identifies the person who asked is sent.</p>
+
+    <h2>How long it is kept</h2>
+    <p>A preview stays open for 30 days. It is erased 14 days after it closes. A request that made no preview is erased after 14 days.</p>
+
+    <h2>If it is your app</h2>
+    <p>To stop the reader, add this to your site&rsquo;s <code>robots.txt</code>. Our reader checks it before every page it opens on your site, and it always opens your home page first: if that is refused, no preview is made and nothing else is read.</p>
+    <pre><code>User-agent: EZLogsPreview
+Disallow: /</code></pre>
+    <p>To have a preview of your app closed and erased sooner, email <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a> with its address. We close it promptly.</p>
+
+    <h2>Related</h2>
+    <ul>
+      <li><a href="/privacy/#previews">Privacy Policy</a> &mdash; what we keep when someone asks for a preview.</li>
+      <li><a href="/subprocessors/">Subprocessors</a> &mdash; the third parties we use to operate the service.</li>
+    </ul>
+
+    <a class="doc__back" href="/">&larr; Back to home</a>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="/assets/EZLogo-mark.svg" alt="" width="24" height="24">
+      EZLogs
+    </div>
+    <p class="footer__tagline">Plain-English activity logs for Rails, Next.js and Supabase apps.</p>
+    <div class="footer__links">
+      <a href="https://github.com/dezsirazvan/ez_logs_agent" target="_blank" rel="noopener">GitHub</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="https://app.ezlogs.io/users/sign_in" target="_blank" rel="noopener">Sign in</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="mailto:hello@ezlogs.io">Contact</a>
+    </div>
+    <div class="footer__product">
+      <span class="footer__product__label">Product</span>
+      <a href="/rails/">Rails</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="/nextjs/">Next.js</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="/lovable/">Lovable</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="/supabase/">Supabase</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="/mcp/">MCP server</a>
+      <span style="color:var(--faint);">&middot;</span>
+      <a href="/ai-agent-activity-log/">AI agent activity log</a>
+    </div>
+    <div class="footer__legal">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/security/">Security</a>
+      <a href="/subprocessors/">Subprocessors</a>
+      <a href="/dpa/">DPA</a>
+      <a href="/legal/">Legal notice</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
+    </div>
+    <p class="footer__copy">&copy; 2026 EZLogs. Activity logs everyone can read.</p>
+  </footer>
+
+  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS" role="region" aria-label="Cookie choice">
+    <div class="cookie-banner__text">
+      This site sets no cookies unless you accept <strong>Google Analytics</strong>, which measures aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
+    </div>
+    <div class="cookie-banner__actions">
+      <button type="button" data-action="decline">Decline</button>
+      <button type="button" data-action="accept">Accept</button>
+    </div>
+  </div>
+  <script src="/assets/js/cookie-banner.js" defer></script>
+</body>
+</html>

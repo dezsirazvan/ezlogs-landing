@@ -22,9 +22,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/css/subpage.css">
 </head>
 <body>
@@ -46,7 +44,7 @@
   <main class="doc">
     <p class="doc__eyebrow">Trust</p>
     <h1>Subprocessors</h1>
-    <p class="doc__meta">Last updated: 18 November 2026</p>
+    <p class="doc__meta">Last updated: 15 December 2026</p>
 
     <p class="doc__lead">A subprocessor is a third party that processes customer data on our behalf. We keep this list short on purpose. We notify account owners by email at least 30 days before adding a new subprocessor.</p>
 
@@ -76,15 +74,15 @@
         </tr>
         <tr>
           <td><strong>Resend (Resend Inc.)</strong><br><a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Privacy</a></td>
-          <td>Transactional email (signup, password reset, billing receipts, security notices, and feedback you send us from the app)</td>
+          <td>Every email we send: sign-up, password reset, the morning email, alerts, preview links, &ldquo;tell me when it works&rdquo;, security notices, and feedback you send us from the app</td>
           <td>Email address, email body content</td>
           <td>US (with SCCs)</td>
         </tr>
         <tr>
           <td><strong>Anthropic, PBC</strong><br><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener">Privacy</a></td>
-          <td>AI-generated action explanations and chat answers (when enabled and routed to Anthropic)</td>
-          <td>Already-redacted structured event data for the actions being explained. Anthropic does not train models on inference inputs.</td>
-          <td>US (with SCCs)</td>
+          <td>AI-generated action explanations and chat answers (when enabled and routed to Anthropic); writing the sample morning of a <a href="/previews/">preview</a> someone asked for</td>
+          <td>Already-redacted structured event data for the actions being explained; Anthropic does not train models on these inputs. For a preview: the app&rsquo;s address, its public text and the names of its tables, nothing that identifies the person who asked.</td>
+          <td>US (with SCCs for event data)</td>
         </tr>
         <tr>
           <td><strong>OpenAI, L.L.C.</strong><br><a href="https://openai.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy</a></td>
@@ -153,17 +151,19 @@
       <a href="/security/">Security</a>
       <a href="/subprocessors/">Subprocessors</a>
       <a href="/dpa/">DPA</a>
+      <a href="/legal/">Legal notice</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
     </div>
     <p class="footer__copy">&copy; 2026 EZLogs. Activity logs everyone can read.</p>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS">
+  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS" role="region" aria-label="Cookie choice">
     <div class="cookie-banner__text">
-      We use one strictly-necessary cookie to keep you signed in. With your consent we also load <strong>Google Analytics</strong> to measure aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
+      This site sets no cookies unless you accept <strong>Google Analytics</strong>, which measures aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
     </div>
     <div class="cookie-banner__actions">
       <button type="button" data-action="decline">Decline</button>
-      <button type="button" class="is-primary" data-action="accept">Accept</button>
+      <button type="button" data-action="accept">Accept</button>
     </div>
   </div>
   <script src="/assets/js/cookie-banner.js" defer></script>

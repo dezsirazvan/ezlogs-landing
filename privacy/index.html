@@ -22,9 +22,7 @@
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
   <link rel="stylesheet" href="/assets/css/subpage.css">
 </head>
 <body>
@@ -46,12 +44,12 @@
   <main class="doc">
     <p class="doc__eyebrow">Legal</p>
     <h1>Privacy Policy</h1>
-    <p class="doc__meta">Effective date: 25 November 2026 &middot; Version 1.11</p>
+    <p class="doc__meta">Effective date: 15 December 2026 &middot; Version 1.12</p>
 
     <p class="doc__lead">EZLogs is a product that captures activity from your applications and turns it into plain-English logs. This policy explains what data we collect, why we collect it, where we store it, and what rights you have over it.</p>
 
     <h2>1. Who we are</h2>
-    <p>EZLogs is operated by <strong>Razvan Dezsi</strong>. For privacy-related questions, contact <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a>.</p>
+    <p>EZLogs is operated by <strong>Razvan Dezsi</strong>. For privacy-related questions, contact <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a>. Who runs EZLogs is set out in our <a href="/legal/">Legal notice</a>.</p>
     <p>For the purposes of the EU General Data Protection Regulation (GDPR), Razvan Dezsi is the <strong>data controller</strong> for personal data we collect about you (the EZLogs customer). For the event data your application sends to EZLogs, we act as a <strong>data processor</strong> on your behalf &mdash; see Section 5.</p>
     <p>EZLogs has not designated a Data Protection Officer because we fall below the thresholds set out in Article 37 GDPR (we do not carry out large-scale processing of special-category data and our core activities do not require regular and systematic monitoring of data subjects on a large scale). The privacy contact above is your point of contact for all data-protection matters.</p>
 
@@ -63,6 +61,7 @@
       <li><strong>Email address</strong> &mdash; used for authentication, billing receipts, and product communication.</li>
       <li><strong>Hashed password</strong> &mdash; we never store plaintext passwords; they are hashed with bcrypt before being written to the database.</li>
       <li><strong>Organization / company name</strong> &mdash; the workspace label you choose.</li>
+      <li><strong>Sign-up country</strong> &mdash; the country your sign-up came from, worked out from your IP address at that moment; the IP address itself is not kept with your account.</li>
       <li><strong>Feedback you send</strong> &mdash; when you use the Feedback button in the app: your message, its type (bug, idea, question) and the page you sent it from. We store it with your account and email it to our team inbox so we can reply; it is deleted with your account.</li>
       <li><strong>Billing information</strong> &mdash; if paid plans are introduced, processed by Stripe; we never see or store your card number. We receive only the last four digits, card brand, country, VAT ID (if you supply one), and billing email.</li>
     </ul>
@@ -74,7 +73,7 @@
       <li>Background job metadata (job class name, queue, duration, success/failure).</li>
       <li>Database change metadata (table name, primary key, the operation, and a redacted set of before/after column values).</li>
       <li>On Supabase: user account records as a fixed list of fields (ID, email, name, sign-up, confirmation, sign-in and ban times; a phone number only as the fact that it was set, changed or removed, never the number; never password hashes or tokens), file records (bucket, file name, owner, size, type; never the file itself), and session IDs linked to user IDs (kept 90 days after that person last appeared in your data).</li>
-      <li>From the browser module, only when a call fails, someone signs out, or (with the server module <code>@ezlogs/server</code> in your server code) a click makes a POST, PUT, PATCH or DELETE call to your app&rsquo;s own server code (never a GET), kept only once the changes it made are recorded (one that changed nothing is held a few minutes, then dropped): the method, the table, function or bucket called, the status and error code, the time and the Supabase session ID. For these, the server module sends nothing itself (what it can send with your server key is below). For a failed sign-in, sign-up, sign-in link or password reset, also the email address typed into it, so the customer sees which account was tried. Never a login token, a password, any other email, an error message or a request or response body. Your end user&rsquo;s browser sends this directly to us, so their IP address reaches our servers: it is used for rate limiting (counters that expire within the hour) and appears in our standard server logs (Section 2.3), and it is never stored with the event.</li>
+      <li>From the browser module, only when a call fails, someone signs out, or (with the server module <code>@ezlogs/server</code> in your server code) a click makes a POST, PUT, PATCH or DELETE call to your app&rsquo;s own server code (never a GET), kept only once the changes it made are recorded (one that changed nothing is held a few minutes, then dropped): the method, the table, function or bucket called, the status and error code, the time and the Supabase session ID. For these, the server module sends nothing itself (what it can send with your server key is below). For a failed sign-in, sign-up, sign-in link or password reset, also the email address typed into it, so the customer sees which account was tried. Never a login token, a password, any other email, an error message or a request or response body. Your end user&rsquo;s browser sends this directly to us, so their IP address reaches our servers: it is used for rate limiting (counters kept at most two weeks) and appears in our standard server logs (Section 2.3), and it is never stored with the event.</li>
       <li>From the server module <code>@ezlogs/server</code> (0.3.0 and later), only when you give it your server key: each call your server code makes to another service (its domain, the method, the path without ids, the status, how long it took, and the error&rsquo;s type when it got no answer), and, for a request no browser made (a webhook, a scheduled call), the function&rsquo;s name, status and time and, if it failed, the error&rsquo;s type and first line with quoted values, emails, links, tokens and long numbers masked. Never a body, a header or a query string.</li>
       <li>From the browser module, only if you turn on page views for an app, and only for your signed-in users: the page they opened, as a route from your app&rsquo;s own route list, with the database ID of the record it shows where your route marks that part as an ID (never any other part of the address, a query string or page content), and the names of the tables that page read. You are responsible for telling your users and for any consent it needs.</li>
     </ul>
@@ -82,10 +81,18 @@
     <p>Because the event data describes actions performed by your end users, it may include personal data about individuals who never interact with EZLogs directly (for example, the email of one of your customers whose action triggered a captured event). For the purposes of Article 14 GDPR, the source of this data is your application, and the lawful basis for its processing is the contract we have with you as the data controller (Section 3). You remain responsible under your own privacy notice for informing your end users that you use EZLogs as a processor.</p>
 
     <h3>2.3 Technical data</h3>
-    <p>When you use the EZLogs web application, our servers automatically log standard technical information: IP address, browser type, pages visited, timestamps. We use this only to operate and secure the service, and we delete these logs after 90 days.</p>
+    <p>When you visit app.ezlogs.io, signed in or not (including the live demo, a preview and the sign-up page), we record each request: IP address, browser type, the page and the time. We use EZLogs on EZLogs itself, so for signed-in people this record also names who they are (their email) and what they did there, such as the forms they sent (never a password) and what changed. We use it to operate, secure and support the service, and to see how many people visit and which pages they use. We do not use it for advertising, and we do not sell or share it. We delete the IP address after 90 days; the rest is kept as the service&rsquo;s own activity history while EZLogs runs. To be removed from it, for example after deleting your account, email <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a> and we do it within 30 days.</p>
+    <p>Our website, ezlogs.io, is served by GitHub Pages (GitHub, Inc., US), which records the IP address of each visit to keep the site secure. Our own server&rsquo;s technical logs (the IP address and page of each request) are rotated automatically by size and kept for a short time, usually days.</p>
 
     <h3>2.4 Cookies and analytics</h3>
-    <p>We use one strictly necessary cookie (your authentication session) and, if you accept analytics, we load Google Analytics 4 to measure aggregate site usage. We do not load Google Analytics unless you accept the cookie banner. See <a href="/privacy/#cookies">Cookies</a> below for the full list.</p>
+    <p>The app (app.ezlogs.io) uses only strictly necessary cookies, to keep you signed in. The website (ezlogs.io) sets no cookies unless you accept analytics; then we load Google Analytics 4 to measure aggregate site usage. We do not load Google Analytics unless you accept the cookie banner. See <a href="/privacy/#cookies">Cookies</a> below for the full list.</p>
+
+    <h3 id="previews">2.5 If you ask for a preview, or to hear about a stack</h3>
+    <p>You can do both without an account.</p>
+    <ul>
+      <li><strong>A preview</strong> (app.ezlogs.io/try): we keep the app&rsquo;s address you gave, your time zone (so the sample morning is your morning), and, only if you ask us to email you the link, your email address, encrypted and used only to send you that link. To limit previews to a few a day per visitor, we keep a one-way, salted fingerprint of your IP address; the address itself is not kept with the request. To make the preview we read the app&rsquo;s public pages only, as described on <a href="/previews/">How previews read an app</a>. The people in a preview are made up, not taken from the app&rsquo;s pages. To write the sample, the app&rsquo;s address, its public text and the names of its tables are sent to Anthropic (Claude); nothing that identifies you is sent.</li>
+      <li><strong>&ldquo;Tell me when it works with &hellip;&rdquo;</strong>: your email address (encrypted), the stack, and the app&rsquo;s address if you gave one. It counts only after you confirm it from the link we email you. We email you once, when that stack works, and nothing else. The same link deletes the request.</li>
+    </ul>
 
     <h2>3. Why we use your data (legal bases)</h2>
     <table>
@@ -95,8 +102,11 @@
       <tbody>
         <tr><td>Provide the EZLogs service to you</td><td>Account data, event data</td><td>Contract (Art. 6(1)(b))</td></tr>
         <tr><td>Bill you and comply with tax law</td><td>Billing data</td><td>Contract + legal obligation (Art. 6(1)(b), (c))</td></tr>
-        <tr><td>Secure the service against abuse</td><td>Technical data, account data</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>
+        <tr><td>Operate, secure and support the service; count visits and see which pages are used</td><td>Technical data, account data, the service&rsquo;s own activity history (Section 2.3)</td><td>Legitimate interest (Art. 6(1)(f))</td></tr>
         <tr><td>Send you the morning email: yesterday in your app (what failed, who got stuck, new people, deploys), as the app shows it to you</td><td>Account data, event data</td><td>Contract (Art. 6(1)(b)); on by default, off in one click from the email or Settings</td></tr>
+        <tr><td>Make a preview you asked for, and email you its link if you ask</td><td>The app&rsquo;s address, time zone, email (optional), IP fingerprint</td><td>Your request (Art. 6(1)(b)); limiting abuse: legitimate interest (Art. 6(1)(f))</td></tr>
+        <tr><td>Read an app&rsquo;s public pages to make its preview</td><td>Public pages of the app</td><td>Legitimate interest (Art. 6(1)(f)); the app&rsquo;s owner can opt out (<a href="/previews/">how</a>)</td></tr>
+        <tr><td>Tell you when a stack works</td><td>Email, stack, the app&rsquo;s address</td><td>Consent (Art. 6(1)(a)), confirmed by email; withdraw with the same link</td></tr>
         <tr><td>Send product updates and security notices</td><td>Email address</td><td>Legitimate interest (Art. 6(1)(f)); opt-out anytime</td></tr>
         <tr><td>Measure aggregate website usage</td><td>Analytics cookies</td><td>Consent (Art. 6(1)(a)) &mdash; via the cookie banner</td></tr>
       </tbody>
@@ -108,26 +118,32 @@
     <h2>5. Third parties (subprocessors)</h2>
     <p>To run EZLogs we rely on a small number of trusted service providers. Each one only receives the data it needs to perform its function. The current list is published at <a href="/subprocessors/">ezlogs.io/subprocessors</a> and we will notify you of material changes in advance.</p>
     <p>For the AI-generated explanations feature: when EZLogs renders a plain-English explanation of an action, the structured (already-redacted) event data is sent to a large-language-model provider &mdash; currently <strong>Anthropic, PBC</strong> and/or <strong>OpenAI, L.L.C.</strong>, both US-based &mdash; for the explanation generation. We use these providers&rsquo; commercial API tiers, whose terms contractually prohibit training models on inference inputs (Anthropic Commercial Terms; OpenAI Business Terms). We cache and reuse explanations so the same event is not sent twice.</p>
+    <p>For previews (Section 2.5): the app&rsquo;s address, its public text and the names of its tables are sent to Anthropic (Claude) to write the sample morning. Nothing that identifies the person who asked is sent.</p>
     <p><strong>We do not sell customer data.</strong> We do not license it, trade it, or share it with any third party for any purpose other than the operation of the service as described above and in our subprocessor list. We do not use customer event data to train our own machine-learning models.</p>
 
     <h2 id="cookies">6. Cookies</h2>
+    <p>You can change your choice at any time with <strong>Cookie settings</strong> at the bottom of every page of ezlogs.io. Our fonts are served by us, not by Google.</p>
     <table>
       <thead>
         <tr><th>Cookie</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>_session</code> (app)</td><td>Keeps you signed in</td><td>Session / 30 days</td><td>Strictly necessary</td></tr>
-        <tr><td><code>ezlogs.cookieConsent</code> (localStorage)</td><td>Remembers your cookie choice</td><td>Persistent</td><td>Strictly necessary</td></tr>
+        <tr><td><code>_ez_logs_server_session</code> (app)</td><td>Keeps you signed in</td><td>Until you close the browser</td><td>Strictly necessary</td></tr>
+        <tr><td><code>remember_user_token</code> (app)</td><td>Keeps you signed in, only if you tick &ldquo;Remember me&rdquo;</td><td>2 weeks</td><td>Strictly necessary</td></tr>
+        <tr><td>A few <code>sessionStorage</code> entries (app)</td><td>Remember small screen states while the tab is open, such as an open sidebar or your time zone already sent</td><td>Until you close the tab</td><td>Strictly necessary</td></tr>
+        <tr><td><code>ezlogs.cookieConsent</code> (localStorage, ezlogs.io)</td><td>Remembers your cookie choice</td><td>1 year, then we ask again</td><td>Strictly necessary</td></tr>
         <tr><td><code>_ga</code>, <code>_ga_*</code></td><td>Google Analytics 4, aggregate usage</td><td>Up to 13 months</td><td>Analytics (opt-in)</td></tr>
       </tbody>
     </table>
 
     <h2>7. How long we keep your data</h2>
     <ul>
-      <li><strong>Account data:</strong> for as long as your account is active. When you delete your account through Settings &rarr; Profile, or when an admin deletes your company through Settings &rarr; Company, the records are permanently deleted from the live database within minutes; there is no recovery window. Backups age out within 14 days (Section 9).</li>
+      <li><strong>Account data:</strong> for as long as your account is active. When you delete your account through Settings &rarr; Profile, or when an admin deletes your company through Settings &rarr; Company, the records are permanently deleted from the live database within minutes; there is no recovery window. Backups age out within 14 days (<a href="/dpa/">DPA</a>, Section 9). The service&rsquo;s own activity history is separate: see Section 2.3.</li>
       <li><strong>Event data:</strong> <strong>90 days</strong> during beta. Every night, actions older than 90 days and their events are deleted automatically and disappear from shared links (a share link itself stays until you revoke it or it expires). Your account, settings and pinned questions are not affected. The names of your records that a Supabase database sends once when you connect it (the id and name of rows other tables point to) are kept until you delete your account, so later actions can name them.</li>
       <li><strong>Billing records:</strong> if paid plans are introduced, 7 years, as required by the EU VAT Directive (2006/112/EC, Art. 244&ndash;250) as implemented in Spanish tax law (Ley General Tributaria 58/2003).</li>
-      <li><strong>Technical logs:</strong> rotated automatically; live logs retained no longer than 90 days, backups no longer than 14 days.</li>
+      <li><strong>Previews:</strong> a preview stays open for 30 days and is erased 14 days after it closes; its request (and the email, if you left one) is erased the next day. A request that made no preview is erased after 14 days.</li>
+      <li><strong>&ldquo;Tell me when it works with &hellip;&rdquo;:</strong> deleted after 7 days if not confirmed; once confirmed, kept until that stack works or you delete it. Once we have told you, your email is erased within two days. You can delete it any time with the link.</li>
+      <li><strong>Technical logs:</strong> rotated automatically by size, usually kept for days (Section 2.3).</li>
     </ul>
 
     <h2>8. Your rights</h2>
@@ -156,7 +172,7 @@
     <p>We may update this policy as the product evolves. The effective date at the top reflects the most recent change. For material changes we will email account owners at least 14 days before they take effect.</p>
 
     <h2>13. Contact</h2>
-    <p>Privacy questions: <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a>. Postal address available on request. Spanish data subjects may also lodge complaints with the <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Espa&ntilde;ola de Protecci&oacute;n de Datos</a> (AEPD).</p>
+    <p>Privacy questions: <a href="mailto:hello@ezlogs.io">hello@ezlogs.io</a>. Postal address and who runs EZLogs: see our <a href="/legal/">Legal notice</a>. Spanish data subjects may also lodge complaints with the <a href="https://www.aepd.es/" target="_blank" rel="noopener">Agencia Espa&ntilde;ola de Protecci&oacute;n de Datos</a> (AEPD).</p>
 
     <a class="doc__back" href="/">&larr; Back to home</a>
   </main>
@@ -194,17 +210,19 @@
       <a href="/security/">Security</a>
       <a href="/subprocessors/">Subprocessors</a>
       <a href="/dpa/">DPA</a>
+      <a href="/legal/">Legal notice</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
     </div>
     <p class="footer__copy">&copy; 2026 EZLogs. Activity logs everyone can read.</p>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS">
+  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS" role="region" aria-label="Cookie choice">
     <div class="cookie-banner__text">
-      We use one strictly-necessary cookie to keep you signed in. With your consent we also load <strong>Google Analytics</strong> to measure aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
+      This site sets no cookies unless you accept <strong>Google Analytics</strong>, which measures aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
     </div>
     <div class="cookie-banner__actions">
       <button type="button" data-action="decline">Decline</button>
-      <button type="button" class="is-primary" data-action="accept">Accept</button>
+      <button type="button" data-action="accept">Accept</button>
     </div>
   </div>
   <script src="/assets/js/cookie-banner.js" defer></script>

@@ -61,8 +61,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://ezlogs.io/previews/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ezlogs.io/legal/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://ezlogs.io/privacy/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -74,7 +86,7 @@
   </url>
   <url>
     <loc>https://ezlogs.io/subprocessors/</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

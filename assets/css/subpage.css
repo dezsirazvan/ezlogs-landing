@@ -286,9 +286,3 @@ a:hover { text-decoration: underline; }
   transition: background 160ms ease, filter 160ms ease;
 }
 .cookie-banner button:hover { background: rgba(255, 255, 255, 0.04); }
-.cookie-banner button.is-primary {
-  background: var(--green);
-  color: #000;
-  border-color: var(--green);
-}
-.cookie-banner button.is-primary:hover { filter: brightness(1.05); }

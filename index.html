@@ -199,9 +199,7 @@
        data-ga-id attribute (see the markup just before </body>). -->
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
   <style>
     /* EZL_TOKENS_INJECT — design tokens are spliced in here at publish
@@ -696,12 +694,6 @@
       transition: background 160ms ease, filter 160ms ease;
     }
     .cookie-banner button:hover { background: rgba(255, 255, 255, 0.04); }
-    .cookie-banner button.is-primary {
-      background: var(--green);
-      color: #000;
-      border-color: var(--green);
-    }
-    .cookie-banner button.is-primary:hover { filter: brightness(1.05); }
 </style>
 </head>
 <body>
@@ -1923,17 +1915,19 @@
       <a href="/terms/">Terms</a>
       <a href="/subprocessors/">Subprocessors</a>
       <a href="/dpa/">DPA</a>
+      <a href="/legal/">Legal notice</a>
+      <a href="/privacy/#cookies" data-cookie-settings>Cookie settings</a>
     </div>
     <p class="footer__copy">&copy; 2026 EZLogs. Activity logs everyone can read.</p>
   </footer>
 
-  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS">
+  <div id="cookie-banner" class="cookie-banner" data-ga-id="G-YJ8DP8VLSS" role="region" aria-label="Cookie choice">
     <div class="cookie-banner__text">
-      We use one strictly-necessary cookie to keep you signed in. With your consent we also load <strong>Google Analytics</strong> to measure aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
+      This site sets no cookies unless you accept <strong>Google Analytics</strong>, which measures aggregate site usage. See our <a href="/privacy/#cookies">cookie policy</a>.
     </div>
     <div class="cookie-banner__actions">
       <button type="button" data-action="decline">Decline</button>
-      <button type="button" class="is-primary" data-action="accept">Accept</button>
+      <button type="button" data-action="accept">Accept</button>
     </div>
   </div>
   <script src="/assets/js/cookie-banner.js" defer></script>
