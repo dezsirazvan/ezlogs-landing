@@ -44,7 +44,7 @@
   <main class="doc">
     <p class="doc__eyebrow">Trust</p>
     <h1>Security</h1>
-    <p class="doc__meta">Last reviewed: 8 December 2026</p>
+    <p class="doc__meta">Last reviewed: 23 December 2026</p>
 
     <p class="doc__lead">EZLogs reads activity from your application and shows it back to your team. It never writes back into your stack. Everything below is built around that principle.</p>
 
@@ -56,7 +56,7 @@
     <ul>
       <li><strong>Hosting:</strong> Hetzner Online GmbH, data center in Helsinki, Finland. Your event data is hosted and backed up only in the EU. The AI, email and error-tracking providers listed on our <a href="/subprocessors/">Subprocessors</a> page are in the US (with SCCs).</li>
       <li><strong>Database:</strong> PostgreSQL on the same cloud server, reachable only from that server. Secrets (keys, tokens, two-factor secrets, Slack addresses) are also encrypted in the application; event data is not. Backups are encrypted at rest (AES-256).</li>
-      <li><strong>Backups:</strong> nightly, encrypted (AES-256 at rest), retained for 14 days, stored in the EU with Backblaze (Netherlands). A restore was last tested on 18 November 2026.</li>
+      <li><strong>Backups:</strong> a full copy every night and the database&rsquo;s change log at least every 30 minutes, so at most about 35 minutes of data could be lost and the database can be restored to a chosen moment. Encrypted (AES-256 at rest), retained for 14 days, stored in the EU with Backblaze (Netherlands). A restore to a chosen moment was last tested on 23 December 2026.</li>
       <li><strong>Transit:</strong> TLS 1.2+ on every connection to <code>app.ezlogs.io</code> (older versions are refused). The agents send to <code>https://app.ezlogs.io</code> by default, and the Supabase install always does; a plain-HTTP request is answered with a redirect and never processed.</li>
     </ul>
 
