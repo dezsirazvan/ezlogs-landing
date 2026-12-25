@@ -139,7 +139,7 @@
     </blockquote>
     <blockquote>
       <p><strong>&ldquo;What happened to refund RF-M9PM?&rdquo;</strong></p>
-      <p>It failed at 03:27 UTC. The Rebooking assistant tried to refund &euro;64.20 for booking BRK-M9PM. The refund went from pending to failed because the card had expired, and the booking was marked &ldquo;refund failed&rdquo;.</p>
+      <p>It failed at 04:27 (03:27 UTC). The Rebooking assistant tried to refund &euro;64.20 for booking BRK-M9PM. The refund went from pending to failed because the card had expired, and the booking was marked &ldquo;refund failed&rdquo;.</p>
     </blockquote>
     <blockquote>
       <p><strong>&ldquo;Which refunds failed, and how much money is stuck?&rdquo;</strong></p>
@@ -278,7 +278,7 @@ jobs:
       <li><strong>Read-only by design.</strong> EZLogs holds no write credentials into your app. The MCP server can only answer questions. See <a href="/security/">Security</a>.</li>
       <li><strong>OAuth sign-in.</strong> Each connection belongs to one user and one EZLogs company. Access tokens are short-lived, and you can revoke a connected app any time from <strong>Settings &rarr; Connectors &rarr; MCP</strong>.</li>
       <li><strong>Hosted in the EU.</strong> Data is stored on Hetzner servers in Finland, with encrypted backups in the Netherlands (EU).</li>
-      <li><strong>Masked at the source.</strong> Our open-source package in your app masks fields named like passwords, tokens, secrets, API keys and card numbers inside your app before anything is sent. Raw request and response bodies are never sent. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs keeps that one changed (&ldquo;changed the phone&rdquo;), never the value.</li>
+      <li><strong>Masked at the source.</strong> Our open-source package in your app masks fields named like passwords, tokens, secrets, API keys and card numbers inside your app before anything is sent. Raw request and response bodies are never sent. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs records only that one changed (&ldquo;changed the phone&rdquo;), never the value.</li>
       <li><strong>One redaction layer.</strong> Everything that leaves EZLogs (MCP, share links, embeds, exports) passes through the same redaction step. Over MCP you see your own data in full, because it is your AI reading your log.</li>
     </ul>
 

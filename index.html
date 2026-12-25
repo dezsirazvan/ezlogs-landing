@@ -1,42 +1,22 @@
 <!DOCTYPE html>
-<!--
-  EZLogs landing page — local preview TEMPLATE.
 
-  This is the source. build-preview.sh inlines every embed slot (an empty
-  `<div data-embed="FILENAME.html"></div>`) with the current contents of
-  embeds/FILENAME.html and writes the result to preview.html.
-
-  DO NOT edit preview.html directly — your edits will be overwritten on the next
-  build. Edit this template (page chrome + section structure) or the embed files
-  under embeds/ (component internals).
-
-  Page order: hero (+ demo video) → before/after → the product (screens) →
-  ask it / your AI / alerts → install → FAQ → closing CTA.
-  The FAQPage JSON-LD below mirrors embeds/faq-accordion.html; change both
-  together. Every screen and example is the Brackwater Ferries demo account
-  (the same story as the video).
-
-  Open in a browser AFTER running build-preview.sh:
-    open marketing/landing-page/preview.html
--->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EZLogs: Plain-English Activity Log for Your App and AI Agents</title>
-  <meta name="description" content="See what people and AI agents did in your app, in plain English. One card per action for Rails, Next.js and Supabase apps (Lovable, Bolt, v0). Free in beta.">
+  <title>EZLogs: See What Every Person Did in Your App, and Let Your AI Fix It</title>
+  <meta name="description" content="See what every person did in your app, in plain sentences. Your AI reads the same story and can fix the real cause; after you deploy, EZLogs shows whether it now works for the people using your app. Rails, Next.js and Supabase apps (Lovable, Bolt, v0). Free in beta.">
   <meta name="keywords" content="activity log, audit log, rails activity log, next.js activity log, ai agent activity log, mcp server, plain english logs, ezlogs">
 
-  <!-- Canonical + theme -->
+  
   <link rel="canonical" href="https://ezlogs.io/">
   <meta name="theme-color" content="#0A0A0A">
   <meta name="color-scheme" content="dark">
 
-  <!-- Favicon -->
+  
   <link rel="icon" type="image/x-icon" href="/assets/favicon/favicon.ico">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
-  <!-- The tab: the app's own transparent mark. 48 and 192 keep the dark background for search
-       engines' round crop (Google picks a multiple of 48). -->
+  
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/icon-16.png">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/icon-32.png">
   <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon/icon-48.png">
@@ -44,11 +24,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon/icon-512.png">
   <link rel="manifest" href="/assets/favicon/site.webmanifest">
 
-  <!-- Open Graph -->
+  
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EZLogs">
-  <meta property="og:title" content="Know what your app and its AI agents did, in plain English.">
-  <meta property="og:description" content="What happens in your Rails, Next.js or Supabase app (including Lovable, Bolt and v0), turned into one readable card per action. Built from real events, not written by AI. Read-only. Free during beta.">
+  <meta property="og:title" content="See what every person did in your app. Your AI sees it too.">
+  <meta property="og:description" content="See what every person did in your Rails, Next.js or Supabase app (Lovable, Bolt, v0), as plain sentences built from real events. Your AI reads the same story. Read-only. Free during beta.">
   <meta property="og:url" content="https://ezlogs.io/">
   <meta property="og:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
   <meta property="og:image:width" content="1200">
@@ -56,14 +36,14 @@
   <meta property="og:image:alt" content="EZLogs: know what your app and its AI agents did, in plain English. One readable card per action, for anyone in your company, beside four real cards from the EZLogs timeline: an AI agent rebooking and refunding, a refund that failed with its reason, and a person cancelling a sailing.">
   <meta property="og:locale" content="en_US">
 
-  <!-- Twitter Card -->
+  
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Know what your app and its AI agents did, in plain English.">
-  <meta name="twitter:description" content="What happens in your Rails, Next.js or Supabase app, turned into one readable card per action. Read-only. Free during beta.">
+  <meta name="twitter:title" content="See what every person did in your app. Your AI sees it too.">
+  <meta name="twitter:description" content="See what every person did in your Rails, Next.js or Supabase app, as plain sentences built from real events. Your AI reads the same story. Read-only. Free during beta.">
   <meta name="twitter:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
   <meta name="twitter:image:alt" content="EZLogs: know what your app and its AI agents did, in plain English. One readable card per action, for anyone in your company, beside four real cards from the EZLogs timeline: an AI agent rebooking and refunding, a refund that failed with its reason, and a person cancelling a sailing.">
 
-  <!-- Structured data (JSON-LD) -->
+  
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -147,7 +127,7 @@
         "name": "What data do you store, and where?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The events your app sends: request paths and parsed parameters, job names and arguments, and database values (what changed, a new record’s values and, on Next.js, a deleted record’s last values). Raw request and response bodies are not sent. On Supabase: database values, sign-up and sign-in details (never passwords or tokens), file names and sizes (never the files), and for a failed sign-in the email that was tried. Anything named like a password, token, secret, API key or card number is masked or dropped inside your app before it is sent, and you can add your own patterns. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs keeps that one changed, never the value. Data is stored on Hetzner servers in Finland (EU), with encrypted backups in the Netherlands (EU). Self-hosting is not available yet. Security details."
+          "text": "The events your app sends: request paths and parsed parameters, job names and arguments, and database values (what changed, a new record’s values and, on Next.js, a deleted record’s last values). Raw request and response bodies are not sent. On Supabase: database values, sign-up and sign-in details (never passwords or tokens), file names and sizes (never the files), and for a failed sign-in the email that was tried. Anything named like a password, token, secret, API key or card number is masked or dropped inside your app before it is sent, and you can add your own patterns. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs records only that one changed, never the value. Data is stored on Hetzner servers in Finland (EU), with encrypted backups in the Netherlands (EU). Self-hosting is not available yet. Security details."
         }
       },
       {
@@ -194,11 +174,9 @@
   }
   </script>
 
-  <!-- Google Analytics 4 is loaded by assets/js/cookie-banner.js on consent.
-       The Measurement ID lives on the cookie-banner element's
-       data-ga-id attribute (see the markup just before </body>). -->
+  
 
-  <!-- Fonts -->
+  
   <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
   <style>
@@ -431,6 +409,11 @@
       display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap;
       margin-bottom: 18px;
     }
+    .loop { list-style: none; margin: 0 auto; padding: 0; max-width: 960px; display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+    .loop__step { border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(255,255,255,0.02); }
+    .loop__step p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+    .loop__name { color: #01E63E; font-weight: 600; font-size: 15px; }
+    @media (max-width: 760px) { .loop { grid-template-columns: 1fr; } }
     .hero__trust {
       margin: 0 auto 48px;
       max-width: 580px;
@@ -712,24 +695,20 @@
       <a class="nav__optional" href="#product">Product</a>
       <a class="nav__optional" href="#install">Install</a>
       <a class="nav__optional" href="#faq">FAQ</a>
-      <a class="nav__optional" href="https://github.com/dezsirazvan/ez_logs_agent" target="_blank" rel="noopener">GitHub</a>
       <a href="https://app.ezlogs.io/users/sign_in">Sign in</a>
       <a href="https://app.ezlogs.io/users/sign_up" class="nav__cta">Start free</a>
     </div>
   </nav>
 
   <main>
-  <!-- Hero -->
+  
   <section class="hero">
     <div class="hero__inner">
-      <h1 class="hero__title">Know what your app and its AI agents did, in plain English.</h1>
-      <p class="hero__sub">EZLogs turns what happens in your app (requests, background jobs, database changes, sign-ins, failed calls) into one readable card per action, for your whole team. The cards are built from real events, not written by AI, and EZLogs never writes back into your app.</p>
+      <h1 class="hero__title">See what every person did in your app. Your AI sees it too.</h1>
+      <p class="hero__sub">Every sign-up, save and failure as a plain sentence, built from real events, never guessed. Your AI (Claude, Cursor, Lovable) reads the same story and fixes the real cause. After you deploy, EZLogs shows whether it now works for the people using your app. EZLogs only reads; it never writes into your app.</p>
       <div class="hero__ctas">
         <a class="btn btn--primary" href="https://app.ezlogs.io/users/sign_up">Start free</a>
-        <a class="btn btn--ghost" href="#demo-video" data-play-demo>
-          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-          Watch the 77s demo
-        </a>
+        <a class="btn btn--ghost" href="https://app.ezlogs.io/try">Preview your app, no install &rarr;</a>
         <a class="btn btn--ghost" href="https://app.ezlogs.io/demo">Try the live demo &rarr;</a>
       </div>
       <p class="hero__trust">Free during beta &middot; No card &middot; Read-only by design</p>
@@ -744,7 +723,22 @@
     </div>
   </section>
 
-  <!-- Before / after -->
+  
+  <section class="section" id="loop">
+    <div class="section__inner">
+      <div class="section__head">
+        <span class="section__kicker">Noticed, fixed, proven</span>
+        <h2 class="section__title">Tests check the code. EZLogs checks it worked for people.</h2>
+      </div>
+      <ol class="loop">
+        <li class="loop__step"><span class="loop__name">Noticed</span><p>Every morning at 8, an email tells you how yesterday went in your app: who was new, what failed, who it stopped and why.</p></li>
+        <li class="loop__step"><span class="loop__name">Fixed</span><p>Your AI asks EZLogs what happened, sees the real steps and the cause, and fixes the code.</p></li>
+        <li class="loop__step"><span class="loop__name">Proven</span><p>After the deploy, EZLogs counts it for real people: &ldquo;Payment created: working again. Worked all 11 times since. Failed 4 of the 6 times before the deploy.&rdquo; Deploys are seen on their own on most hosts and in Lovable and Bolt apps; elsewhere it takes one setting.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  
   <section class="section section--alt" id="how">
     <div class="section__inner">
       <div class="section__head">
@@ -753,22 +747,8 @@
         <p class="section__sub">At 04:27 the AI rebooking assistant tried to refund booking BRK-M9PM. Same six events: what your server logs, and what your team reads in EZLogs.</p>
       </div>
       <div data-embed="before-after-toggle.html">
-<!-- INLINED FROM embeds/before-after-toggle.html -->
-<!--
-  EZLogs — Before/after toggle (the "aha" right under the hero).
-  ONE action from the Brackwater Ferries demo (the same story as the hero
-  video): refund RF-M9PM, told two ways.
 
-  "Raw logs" = the six events the app really sent for that refund
-  (POST /api/refunds, refund created, booking updated, process-refund job
-  failed, refund updated, booking updated), written the way server logs
-  show them. "EZLogs" = the card the product builds from those same six
-  events: title, sentence, "What went wrong" and the step-by-step list are
-  copied from the real action page, not reworded.
 
-  Pure CSS. Hidden radio inputs drive the panel swap via :checked
-  + sibling selectors. Zero JS.
--->
 <style>
   .ez-ba {
     --bg: #0F0F10;
@@ -946,7 +926,7 @@
   </div>
 
   <div class="ez-ba__panels">
-    <!-- Before: the six raw events -->
+    
     <div class="ez-ba__panel ez-ba__panel--before" aria-label="Raw logs">
       <div class="ez-ba__frame">
         <div class="ez-ba__frame-head"><span>server log</span><span>6 events &middot; 04:27</span></div>
@@ -961,7 +941,7 @@
       </div>
     </div>
 
-    <!-- After: the EZLogs card built from the same six events -->
+    
     <div class="ez-ba__panel ez-ba__panel--after" aria-label="EZLogs card">
       <article class="ez-ba__frame ez-ba__card">
         <header class="ez-ba__head">
@@ -999,7 +979,7 @@
     </div>
   </section>
 
-  <!-- The product -->
+  
   <section class="section" id="product">
     <div class="section__inner">
       <div class="section__head">
@@ -1070,7 +1050,7 @@
           </div>
         </article>
       </div>
-      <!-- Who reads it: the whole team, not just engineers -->
+      
       <div class="teamrow" aria-label="Who reads it">
         <div class="teamrow__item">
           <p class="teamrow__role">Support</p>
@@ -1088,7 +1068,7 @@
     </div>
   </section>
 
-  <!-- Ask it, ask your own AI, set an alert -->
+  
   <section class="section section--alt" id="ask">
     <div class="section__inner">
       <div class="section__head">
@@ -1122,25 +1102,8 @@
         <p class="section__sub">Write an alert in plain English, confirm what it watches, and get it in the app, by email or in Slack.</p>
       </div>
       <div data-embed="ask-your-product.html">
-<!-- INLINED FROM embeds/ask-your-product.html -->
-<!--
-  EZLogs — Ask your product (Section 3.7).
-  The standing-question feature: pin a question in plain English, EZLogs
-  watches the deterministic action stream and notifies when the answer
-  changes, with the evidence one click away. Two examples, each one of the
-  real daily checks with the alert wording StandingQuestions::Phrasing
-  produces: an account going quiet (account_gap) and failures of one
-  action type (outcome_failures).
 
-  Mirrors the real in-app .app-alert component (the green fold icon, unread
-  dot, cited CTA, "from your question" meta line). Static, no JS.
-  All classes prefixed .ez-ask- to avoid bleed.
 
-  Layout: each example is a self-contained vertical column
-  (label -> question -> connector -> alert) so it stacks perfectly on
-  mobile in DOM order. On >=760px the two columns sit side by side and
-  flex:1 on the question/alert cards keeps the two rows height-matched.
--->
 <style>
   .ez-ask {
     --green: #01E63E;
@@ -1303,7 +1266,7 @@
 
 <div class="ez-ask">
   <div class="ez-ask__board">
-    <!-- Example 1: account_gap check -->
+    
     <div class="ez-ask__col">
       <div class="ez-ask__label"><span class="num">1</span> Support &middot; a customer goes quiet</div>
 
@@ -1338,7 +1301,7 @@
       </div>
     </div>
 
-    <!-- Example 2: outcome_failures check -->
+    
     <div class="ez-ask__col">
       <div class="ez-ask__label"><span class="num">2</span> Operations &middot; something keeps failing</div>
 
@@ -1379,7 +1342,7 @@
     </div>
   </section>
 
-  <!-- Install -->
+  
   <section class="section" id="install">
     <div class="section__inner">
       <div class="section__head">
@@ -1388,12 +1351,8 @@
         <p class="section__sub">One gem for Rails, one npm package for Next.js, two pastes for a Supabase app, including apps built with Lovable, Bolt or v0. Let your AI do it, or follow the short steps by hand.</p>
       </div>
       <div data-embed="language-tabs.html">
-<!-- INLINED FROM embeds/language-tabs.html -->
-<!--
-  EZLogs — Language tabs (Section 5).
-  Ruby on Rails / Next.js / Lovable · Bolt · v0 (Supabase) install. Tab swap via :checked
-  radio + sibling selectors. Default = Rails. No JS.
--->
+
+
 <style>
   .ez-tabs {
     --bg: #0F0F10;
@@ -1580,7 +1539,7 @@
     </label>
   </div>
 
-  <!-- Ruby panel -->
+  
   <div class="ez-tabs__panel ez-tabs__panel--ruby" aria-label="Ruby on Rails install">
     <div class="ez-ai">
       <p class="ez-ai__title"><span class="ez-ai__pick">Option 1</span> Fastest: let your coding AI install it.</p>
@@ -1615,7 +1574,7 @@
     </p>
   </div>
 
-  <!-- Next.js panel -->
+  
   <div class="ez-tabs__panel ez-tabs__panel--nextjs" aria-label="Next.js install">
     <div class="ez-ai">
       <p class="ez-ai__title"><span class="ez-ai__pick">Option 1</span> Fastest: let your coding AI install it.</p>
@@ -1666,7 +1625,7 @@
     </p>
   </div>
 
-  <!-- Lovable · Bolt · v0 (Supabase) panel -->
+  
   <div class="ez-tabs__panel ez-tabs__panel--supabase" aria-label="Lovable, Bolt and v0 install">
     <div class="ez-ai">
       <p class="ez-ai__title"><span class="ez-ai__pick">Option 1</span> Two pastes, no code.</p>
@@ -1708,7 +1667,7 @@
     </div>
   </section>
 
-  <!-- FAQ -->
+  
   <section class="section section--alt" id="faq">
     <div class="section__inner">
       <div class="section__head">
@@ -1716,13 +1675,8 @@
         <h2 class="section__title">Questions, answered.</h2>
       </div>
       <div data-embed="faq-accordion.html">
-<!-- INLINED FROM embeds/faq-accordion.html -->
-<!--
-  EZLogs — FAQ accordion (Section 8).
-  Native <details>/<summary>. No JS. Closed by default.
-  The FAQPage JSON-LD in preview.template.html mirrors these answers;
-  change both together.
--->
+
+
 <style>
   .ez-faq {
     --bg: #0F0F10;
@@ -1836,7 +1790,7 @@
 
   <details>
     <summary>What data do you store, and where? <span class="ez-faq__plus" aria-hidden="true"></span></summary>
-    <p class="ez-faq__answer">The events your app sends: request paths and parsed parameters, job names and arguments, and database values (what changed, a new record&rsquo;s values and, on Next.js, a deleted record&rsquo;s last values). Raw request and response bodies are not sent. On Supabase: database values, sign-up and sign-in details (never passwords or tokens), file names and sizes (never the files), and for a failed sign-in the email that was tried. Anything named like a password, token, secret, API key or card number is masked or dropped inside your app before it is sent, and you can add your own patterns. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs keeps that one changed, never the value. Data is stored on Hetzner servers in Finland (EU), with encrypted backups in the Netherlands (EU). Self-hosting is not available yet. <a href="/security/">Security details</a>.</p>
+    <p class="ez-faq__answer">The events your app sends: request paths and parsed parameters, job names and arguments, and database values (what changed, a new record&rsquo;s values and, on Next.js, a deleted record&rsquo;s last values). Raw request and response bodies are not sent. On Supabase: database values, sign-up and sign-in details (never passwords or tokens), file names and sizes (never the files), and for a failed sign-in the email that was tried. Anything named like a password, token, secret, API key or card number is masked or dropped inside your app before it is sent, and you can add your own patterns. Phone numbers, addresses, birth dates and IP addresses are never stored: EZLogs records only that one changed, never the value. Data is stored on Hetzner servers in Finland (EU), with encrypted backups in the Netherlands (EU). Self-hosting is not available yet. <a href="/security/">Security details</a>.</p>
   </details>
 
   <details>
@@ -1868,7 +1822,7 @@
     </div>
   </section>
 
-  <!-- Closing call to action -->
+  
   <section class="section" style="text-align:center;">
     <div class="section__inner">
       <h2 class="section__title">See what your app did today.</h2>
@@ -1881,7 +1835,7 @@
   </section>
   </main>
 
-  <!-- Footer -->
+  
   <footer class="footer">
     <div class="footer__brand">
       <svg width="24" height="24" viewBox="164 160 600 629" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="EZLogs" style="display:block;">
@@ -1953,14 +1907,6 @@
         f.play().catch(function () {}); // autoplay refused: the controls are there
       }
       v.addEventListener("click", play, { once: true });
-      // "Watch the 77s demo": scroll the video into view and start it
-      var cta = document.querySelector("[data-play-demo]");
-      if (cta) cta.addEventListener("click", function (e) {
-        e.preventDefault();
-        var target = document.getElementById("demo-video");
-        target.scrollIntoView({ behavior: "smooth", block: "center" });
-        if (target.tagName === "BUTTON") target.click();
-      });
     })();
   </script>
 
