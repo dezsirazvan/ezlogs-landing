@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EZLogs: See What Every Person Did in Your App, and Let Your AI Fix It</title>
-  <meta name="description" content="See what every person did in your app, in plain sentences. Your AI reads the same story and can fix the real cause; after you deploy, EZLogs shows whether it now works for the people using your app. Rails, Next.js and Supabase apps (Lovable, Bolt, v0). Free in beta.">
+  <title>EZLogs: Everything That Happens in Your App, in Plain Words</title>
+  <meta name="description" content="Every person, background job and AI agent in your app: what they did, to which record, whether it worked and why, in plain words built from real events. Your AI reads the same story, so it can fix the real cause; after you deploy, EZLogs shows whether the fix worked. Rails, Next.js and Supabase apps (Lovable, Bolt, v0). Free in beta.">
   <meta name="keywords" content="activity log, audit log, rails activity log, next.js activity log, ai agent activity log, mcp server, plain english logs, ezlogs">
 
   
@@ -27,8 +27,8 @@
   
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EZLogs">
-  <meta property="og:title" content="See what every person did in your app. Your AI sees it too.">
-  <meta property="og:description" content="See what every person did in your Rails, Next.js or Supabase app (Lovable, Bolt, v0), as plain sentences built from real events. Your AI reads the same story. Read-only. Free during beta.">
+  <meta property="og:title" content="Everything that happens in your app, in plain words. For you and your AI.">
+  <meta property="og:description" content="Everything that happens in your Rails, Next.js or Supabase app (Lovable, Bolt, v0): every person, job and AI agent, in plain words built from real events. Your AI reads the same story. Read-only. Free during beta.">
   <meta property="og:url" content="https://ezlogs.io/">
   <meta property="og:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
   <meta property="og:image:width" content="1200">
@@ -38,8 +38,8 @@
 
   
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="See what every person did in your app. Your AI sees it too.">
-  <meta name="twitter:description" content="See what every person did in your Rails, Next.js or Supabase app, as plain sentences built from real events. Your AI reads the same story. Read-only. Free during beta.">
+  <meta name="twitter:title" content="Everything that happens in your app, in plain words. For you and your AI.">
+  <meta name="twitter:description" content="Everything that happens in your Rails, Next.js or Supabase app: every person, job and AI agent, in plain words. Your AI reads the same story. Read-only. Free during beta.">
   <meta name="twitter:image" content="https://ezlogs.io/assets/og-image.png?v=20261126">
   <meta name="twitter:image:alt" content="EZLogs: know what your app and its AI agents did, in plain English. One readable card per action, for anyone in your company, beside four real cards from the EZLogs timeline: an AI agent rebooking and refunding, a refund that failed with its reason, and a person cancelling a sailing.">
 
@@ -354,8 +354,8 @@
       color: var(--muted);
       line-height: 1.6;
     }
-    .section__caption a, .section__sub a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(1,230,62,0.3); }
-    .section__caption a:hover, .section__sub a:hover { border-bottom-color: var(--green); }
+    .section__caption a, .section__sub a, .hero__video-caption a { color: var(--green); text-decoration: none; border-bottom: 1px solid rgba(1,230,62,0.3); }
+    .section__caption a:hover, .section__sub a:hover, .hero__video-caption a:hover { border-bottom-color: var(--green); }
     .sub-head { text-align: center; max-width: 640px; margin: 88px auto 40px; }
     .sub-head__title {
       text-wrap: balance;
@@ -376,7 +376,7 @@
     .hero__title {
       text-wrap: balance;
       margin: 0 auto 20px;
-      max-width: 17ch;
+      max-width: 22ch;
       font-family: var(--display);
       font-size: clamp(36px, 6vw, 62px);
       line-height: 1.05;
@@ -410,9 +410,12 @@
       margin-bottom: 18px;
     }
     .loop { list-style: none; margin: 0 auto; padding: 0; max-width: 960px; display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
-    .loop__step { border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(255,255,255,0.02); }
+    .loop__step { border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px; background: rgba(255,255,255,0.02); display: flex; flex-direction: column; }
     .loop__step p { margin: 8px 0 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .loop__name { color: #01E63E; font-weight: 600; font-size: 15px; }
+    .loop__name { color: #01E63E; font-weight: 600; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .loop__quote { display: block; box-sizing: border-box; min-height: 68px; margin-top: auto; padding-top: 16px; quotes: none; font-family: var(--mono, ui-monospace, monospace); font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.92); }
+    .loop__quote::before { content: ""; display: block; border-top: 1px solid rgba(255,255,255,0.08); margin-bottom: 12px; }
+    .loop__note { margin: 20px auto 0; max-width: 640px; text-align: center; font-size: 13px; color: var(--muted); }
     @media (max-width: 760px) { .loop { grid-template-columns: 1fr; } }
     .hero__trust {
       margin: 0 auto 48px;
@@ -479,7 +482,7 @@
       display: flex;
       flex-direction: column;
       gap: 64px;
-      max-width: 1120px;
+      max-width: 1240px;
       margin: 0 auto;
     }
     .proof__item {
@@ -490,10 +493,10 @@
     }
     @media (min-width: 920px) {
       .proof__item {
-        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-        gap: 44px;
+        grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+        gap: 48px;
       }
-      .proof__item--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); }
+      .proof__item--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
       .proof__item--flip .proof__shot { order: 2; }
       .proof__item--flip .proof__text { order: 1; }
     }
@@ -704,8 +707,8 @@
   
   <section class="hero">
     <div class="hero__inner">
-      <h1 class="hero__title">See what every person did in your app. Your AI sees it too.</h1>
-      <p class="hero__sub">Every sign-up, save and failure as a plain sentence, built from real events, never guessed. Your AI (Claude, Cursor, Lovable) reads the same story and fixes the real cause. After you deploy, EZLogs shows whether it now works for the people using your app. EZLogs only reads; it never writes into your app.</p>
+      <h1 class="hero__title">Everything that happens in your app, in plain words. For you and your AI.</h1>
+      <p class="hero__sub">Every person, background job and AI agent: what they did, to which record, and whether it worked. Your AI reads the same story, and after you deploy, EZLogs shows whether your fix worked for people.</p>
       <div class="hero__ctas">
         <a class="btn btn--primary" href="https://app.ezlogs.io/users/sign_up">Start free</a>
         <a class="btn btn--ghost" href="https://app.ezlogs.io/try">Preview your app, no install &rarr;</a>
@@ -719,7 +722,7 @@
         <img src="/assets/video-poster.jpg" alt="04:26, gale warning. What did your AI agent do last night?" width="1280" height="720" loading="eager">
         <span class="hero__play"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>Watch the demo &middot; 77s</span>
       </button>
-      <p class="hero__video-caption">At 04:26 a gale cancels two ferry sailings and strands 48 passengers. An AI assistant rebooks or refunds them overnight. This is what the team sees in EZLogs the next morning. <a href="https://app.ezlogs.io/demo">Open that morning yourself</a>, no sign-up. <a href="https://www.youtube.com/watch?v=xBzMipWUdEQ" target="_blank" rel="noopener">Watch on YouTube</a></p>
+      <p class="hero__video-caption">One night in a ferry company's app: at 04:26 a gale cancels two sailings and strands 48 passengers, and an AI assistant rebooks or refunds them. This is what the team reads in EZLogs the next morning. <a href="https://app.ezlogs.io/demo">Open that morning yourself</a>, no sign-up. <a href="https://www.youtube.com/watch?v=xBzMipWUdEQ" target="_blank" rel="noopener">Watch on YouTube</a></p>
     </div>
   </section>
 
@@ -731,10 +734,11 @@
         <h2 class="section__title">Tests check the code. EZLogs checks it worked for people.</h2>
       </div>
       <ol class="loop">
-        <li class="loop__step"><span class="loop__name">Noticed</span><p>Every morning at 8, an email tells you how yesterday went in your app: who was new, what failed, who it stopped and why.</p></li>
-        <li class="loop__step"><span class="loop__name">Fixed</span><p>Your AI asks EZLogs what happened, sees the real steps and the cause, and fixes the code.</p></li>
-        <li class="loop__step"><span class="loop__name">Proven</span><p>After the deploy, EZLogs counts it for real people: &ldquo;Payment created: working again. Worked all 11 times since. Failed 4 of the 6 times before the deploy.&rdquo; Deploys are seen on their own on most hosts and in Lovable and Bolt apps; elsewhere it takes one setting.</p></li>
+        <li class="loop__step"><span class="loop__name">1 &middot; Noticed</span><p>At 8 every morning, an email tells you how yesterday went: who joined, what failed, who it stopped and why.</p><q class="loop__quote">Refund failed: 3 times yesterday, for 3 people. Card expired.</q></li>
+        <li class="loop__step"><span class="loop__name">2 &middot; Fixed</span><p>You ask your AI. It reads the real steps in EZLogs and fixes the cause in the code.</p><q class="loop__quote">Why did those 3 refunds fail?</q></li>
+        <li class="loop__step"><span class="loop__name">3 &middot; Proven</span><p>After the deploy, EZLogs counts it for the people using your app.</p><q class="loop__quote">Refund created: working again. Worked all 11 times since.</q></li>
       </ol>
+      <p class="loop__note">EZLogs notices each deploy on its own, in Rails, Next.js and Supabase apps.</p>
     </div>
   </section>
 
@@ -947,7 +951,7 @@
         <header class="ez-ba__head">
           <span class="ez-ba__dot" aria-hidden="true"></span>
           <div style="flex:1; min-width:0;">
-            <h3 class="ez-ba__title">Refund &rsquo;RF-M9PM&rsquo; failed</h3>
+            <h3 class="ez-ba__title">Refund &lsquo;RF-M9PM&rsquo; failed</h3>
             <p class="ez-ba__sentence">Changed the status from pending to failed (card expired, 64.20 EUR) and marked the booking 'BRK-M9PM' as refund failed</p>
           </div>
         </header>
@@ -1829,7 +1833,7 @@
       <p class="section__sub" style="text-align:center;">Free during beta, no card. Install in a few minutes.</p>
       <div class="hero__ctas" style="margin-top:28px;">
         <a class="btn btn--primary" href="https://app.ezlogs.io/users/sign_up">Start free</a>
-        <a class="btn btn--ghost" href="#install">How to install</a>
+        <a class="btn btn--ghost" href="https://app.ezlogs.io/try">Preview your app, no install</a>
       </div>
     </div>
   </section>
